@@ -157,45 +157,80 @@
       </a>
     </section>
 
-    <!-- ============ SELECCIÓN DE LIENZO ============ -->
-    <section class="sec reveal" id="obra" aria-labelledby="obra-titulo">
-      <div class="sec-head">
-        <span class="sec-num">02</span>
-        <h2 class="sec-title" id="obra-titulo">
-          <span class="chip chip--title">Selección de lienzo</span>
-        </h2>
-      </div>
+   <!-- ============ SELECCIÓN DE PIEZA ============ -->
+<section class="sec reveal" id="lienzo" aria-labelledby="lienzo-titulo">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title" id="lienzo-titulo">
+      <span class="chip chip--title">Selección de pieza</span>
+    </h2>
+  </div>
 
-      <p class="sec-nota">
-        Cada invitado realizará una obra distinta; selecciona la de tu preferencia.
-      </p>
+  <p class="obras__intro">
+    Escoge una de las piezas que más te gusten para nuestro plan
+    en <strong>Artista por un día</strong>:
+  </p>
 
-      <fieldset class="picks">
-        <legend class="sr-only">Elige tu obra</legend>
+  <div class="obras">
+    <label class="obra">
+      <input type="radio" name="obra" value="Flor en relieve">
+      <span class="obra__icono" aria-hidden="true">🌸</span>
+      <span class="obra__texto">
+        <strong class="obra__titulo">Flor en relieve</strong>
+        <span class="obra__desc">Escultura floral texturizada con pétalos detallados para darle tus colores favoritos.</span>
+      </span>
+      <span class="obra__check" aria-hidden="true">✓</span>
+    </label>
 
-        <label class="pick">
-          <input type="radio" name="obra" value="Abstracto" form="rsvp">
-          <span class="glyph" aria-hidden="true">🎨</span>
-          <span class="pick-name">Abstracto</span>
-        </label>
+    <label class="obra">
+      <input type="radio" name="obra" value="Lienzo con diseño">
+      <span class="obra__icono" aria-hidden="true">🖼️</span>
+      <span class="obra__texto">
+        <strong class="obra__titulo">Lienzo con diseño</strong>
+        <span class="obra__desc">Cuadro mediano en caballete con ilustración lista para pintar (aprox. 1h30 – 2h).</span>
+      </span>
+      <span class="obra__check" aria-hidden="true">✓</span>
+    </label>
 
-        <label class="pick">
-          <input type="radio" name="obra" value="Retrato" form="rsvp">
-          <span class="glyph" aria-hidden="true">🖼️</span>
-          <span class="pick-name">Retrato</span>
-        </label>
+    <label class="obra">
+      <input type="radio" name="obra" value="Bandejitas aesthetic">
+      <span class="obra__icono" aria-hidden="true">🐚</span>
+      <span class="obra__texto">
+        <strong class="obra__titulo">Bandejitas aesthetic</strong>
+        <span class="obra__desc">Platitos joyeros en forma de concha marina, nube ondulada, estrella o bandeja ovalada.</span>
+      </span>
+      <span class="obra__check" aria-hidden="true">✓</span>
+    </label>
 
-        <label class="pick">
-          <input type="radio" name="obra" value="Paisaje" form="rsvp">
-          <span class="glyph" aria-hidden="true">🌄</span>
-          <span class="pick-name">Paisaje</span>
-        </label>
-      </fieldset>
-    </section>
+    <label class="obra">
+      <input type="radio" name="obra" value="Esculturas & Vasitos">
+      <span class="obra__icono" aria-hidden="true">🏺</span>
+      <span class="obra__texto">
+        <strong class="obra__titulo">Esculturas &amp; Vasitos</strong>
+        <span class="obra__desc">Portavelas de caracol marino, bustos clásicos griegos o figuras decorativas.</span>
+      </span>
+      <span class="obra__check" aria-hidden="true">✓</span>
+    </label>
+  </div>
+</section>
 
     <!-- divisor floral -->
     <div class="flourish" aria-hidden="true">
       <span class="fleuron">❦</span>
+    </div>
+    <div class="dedicatoria">
+      <span class="dedicatoria__corazon" aria-hidden="true">❤</span>
+
+      <p class="dedicatoria__frase">
+        “Te mereces vivir experiencias igual de increíbles que tú,
+        no encontré mejor regalo que hacer algo que te gusta.”
+      </p>
+
+      <p class="dedicatoria__posdata">
+        Posdata: invitación válida para ti nada más 💗
+      </p>
+
+      <p class="dedicatoria__pie">Seremos nosotros dos · Nada de chicas</p>
     </div>
 
     <!-- ============ CONFIRMACIÓN DE ASISTENCIA ============ -->
@@ -207,7 +242,7 @@
         </h2>
       </div>
 
-      <form id="rsvp" class="rsvp form-panel" data-whatsapp="584125307045" novalidate>
+      <form id="rsvp" class="rsvp form-panel" data-whatsapp="584127120839" novalidate>
 
         <div class="field">
           <label for="nombre">Nombre y apellido</label>
