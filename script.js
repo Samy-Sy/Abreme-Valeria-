@@ -58,10 +58,9 @@
   const acomp  = document.getElementById('acompanantes');
   const nota   = document.getElementById('nota');
 
-  const faltan = [
-    ['nombre', nombre], ['fecha', fecha], ['hora', hora],
-    ['acompanantes', acomp], ['nota', nota], ['aviso', aviso]
-  ].filter(([, el]) => !el).map(([id]) => id);
+const faltan = [
+  ['nombre', nombre], ['acompanantes', acomp], ['nota', nota], ['aviso', aviso]
+].filter(([, el]) => !el).map(([id]) => id);
 
   if (faltan.length) {
     console.warn('Faltan en el HTML:', faltan.join(', '));
@@ -77,7 +76,7 @@
   }
 
   function obraElegida() {
-    const marcado = form.querySelector('input[name="obra"]:checked');
+    const marcado = document.querySelector('input[name="obra"]:checked');
     return marcado ? marcado.value : '';
   }
 
@@ -105,8 +104,8 @@
     ev.preventDefault();
 
     const n = nombre.value.trim();
-    const f = fecha.value;
-    const h = hora.value;
+    const f = fecha ? fecha.value : '';
+    const h = hora ? hora.value : '';
     const o = obraElegida();
 
     if (n.length < 3) {
@@ -114,16 +113,16 @@
       mostrar('Indica tu nombre y apellido.', 'error');
       return;
     }
-    if (!f) {
-      fecha.focus();
-      mostrar('Falta la fecha del evento.', 'error');
-      return;
-    }
-    if (!h) {
-      hora.focus();
-      mostrar('Falta la hora del evento.', 'error');
-      return;
-    }
+  if (fecha && !f) {
+    fecha.focus();
+    mostrar('Falta la fecha del evento.', 'error');
+    return;
+  }
+  if (hora && !h) {
+    hora.focus();
+    mostrar('Falta la hora del evento.', 'error');
+    return;
+  }
     if (!o) {
       mostrar('Selecciona la obra que deseas pintar.', 'error');
       return;
@@ -138,15 +137,16 @@
       ? 'Sin acompañantes'
       : `${cuantos} acompañante${cuantos === 1 ? '' : 's'}`;
 
-    const lineas = [
-      '¡Hola! Confirmo mi asistencia al cumpleaños de Valeria.',
-      '',
-      `Nombre: ${n}`,
-      `Fecha: ${fechaLegible(f)}`,
-      `Hora: ${horaLegible(h)}`,
-      `Obra: ${o}`,
-      `Acompañantes: ${acompanantes}`
-    ];
+ const lineas = [
+  '¡Hola! Confirmo mi asistencia al cumpleaños de Valeria.',
+  '',
+  `Nombre: ${n}`,
+  `Obra: ${o}`,
+  `Acompañantes: ${acompanantes}`
+];
+
+if (f) lineas.push(`Fecha: ${fechaLegible(f)}`);
+if (h) lineas.push(`Hora: ${horaLegible(h)}`);
 
     const extra = nota.value.trim();
     if (extra) lineas.push(`Observaciones: ${extra}`);
@@ -165,13 +165,13 @@
   });
 
   /* ---------- 4. LIMPIAR EL AVISO AL ESCRIBIR ---------- */
-  [nombre, fecha, hora, acomp, nota].forEach((campo) => {
+[nombre, fecha, hora, acomp, nota].filter(Boolean).forEach((campo) => {
     campo.addEventListener('input', () => {
       if (aviso.dataset.estado === 'error') mostrar('', '');
     });
   });
 
-  form.querySelectorAll('input[name="obra"]').forEach((r) => {
+    document.querySelectorAll('input[name="obra"]').forEach((r) => {
     r.addEventListener('change', () => {
       if (aviso.dataset.estado === 'error') mostrar('', '');
     });
