@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Valeria cumple 17. Una tarde de pintura en Neo Café + Arte Bar, CC San Ignacio, Caracas. Confirma tu asistencia.">
+  <meta name="theme-color" content="#fbf8f1">
+  <title>Valeria · Decimoséptimo Aniversario — Neo Café + Arte</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ===== Ornamentos florales ===== -->
+  <div class="flora" aria-hidden="true">
+    <img class="flora__img" src="Visuals/rosa-izq.png" alt="">
+    <img class="flora__img" src="Visuals/rosa-der.png" alt="">
+    <img class="flora__img" src="Visuals/flor-03.png" alt="">
+    <img class="flora__img" src="Visuals/flor-04.png" alt="">
+    <img class="flora__img" src="Visuals/flor-05.png" alt="">
+  </div>
+
+  <main class="wrap">
+
+    <!-- ============ PORTADA ============ -->
+    <header class="hero">
+      <p class="kicker">Invitación personal</p>
+
+      <h1 class="title">
+        Valeria
+        <em>17</em>
+      </h1>
+
+      <p class="lede">
+        Me complacería contar con tu presencia en una tarde dedicada
+        a la pintura, el café y la buena conversación.
+      </p>
+
+      <dl class="meta">
+        <div>
+          <dt>Lugar</dt>
+          <dd>Neo Café + Arte Bar</dd>
+        </div>
+        <div>
+          <dt>Dirección</dt>
+          <dd>CC San Ignacio, Caracas</dd>
+        </div>
+      </dl>
+
+      <!-- Panel que Valeria completa con la fecha y la hora -->
+      <section class="when" aria-labelledby="when-titulo">
+        <div class="when-head">
+          <span class="when-label" id="when-titulo">Fecha y hora</span>
+          <span class="when-hint">A definir por Valeria</span>
+        </div>
+
+        <div class="when-grid">
+
+          <!-- ===== FECHA ===== -->
+          <div class="when-field when-field--date" id="fecha-campo">
+            <span id="fecha-lbl">Fecha</span>
+
+            <input type="date" id="fecha" name="fecha" form="rsvp" required
+                   aria-labelledby="fecha-lbl">
+
+            <svg class="when-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="5" width="17" height="15.5" rx="2"/>
+              <path d="M3.5 9.5h17M8 3v4M16 3v4"/>
+            </svg>
+
+            <div class="cal" id="cal" role="dialog" aria-label="Elegir fecha" hidden>
+              <div class="cal__head">
+                <button type="button" class="cal__nav" data-step="-1" aria-label="Mes anterior">‹</button>
+                <p class="cal__month" id="cal-month">diciembre 2026</p>
+                <button type="button" class="cal__nav" data-step="1" aria-label="Mes siguiente">›</button>
+              </div>
+
+              <div class="cal__week" aria-hidden="true">
+                <span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span>
+                <span>Vi</span><span>Sá</span><span>Do</span>
+              </div>
+
+              <div class="cal__grid" id="cal-grid"></div>
+
+              <div class="cal__foot">
+                <button type="button" class="cal__today" id="cal-today">Hoy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== HORA ===== -->
+          <div class="when-field when-field--time" id="hora-campo">
+            <span id="hora-lbl">Hora</span>
+
+            <input type="time" id="hora" name="hora" form="rsvp" required
+                   aria-labelledby="hora-lbl">
+
+            <svg class="when-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7.5v5l3.2 2"/>
+            </svg>
+
+            <div class="cal cal--time" id="reloj" role="dialog" aria-label="Elegir hora" hidden>
+              <div class="cal__head">
+                <p class="cal__month">Hora</p>
+                <div class="reloj__mer">
+                  <button type="button" class="reloj__mer-btn" data-mer="am">a. m.</button>
+                  <button type="button" class="reloj__mer-btn" data-mer="pm">p. m.</button>
+                </div>
+              </div>
+
+              <div class="reloj__cols">
+                <div class="reloj__col" id="reloj-horas"></div>
+                <div class="reloj__col" id="reloj-mins"></div>
+              </div>
+
+              <div class="cal__foot">
+                <button type="button" class="cal__today" id="reloj-ok">Listo</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </header>
+
+    <!-- divisor floral -->
+    <div class="flourish" aria-hidden="true">
+      <span class="fleuron">❦</span>
+    </div>
+
+    <!-- ============ UBICACIÓN ============ -->
+    <section class="sec reveal" id="ubicacion" aria-labelledby="ubicacion-titulo">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title" id="ubicacion-titulo">
+          <span class="chip chip--title">Ubicación</span>
+        </h2>
+      </div>
+
+      <!-- El JS lee data-lugar y mete el iframe aquí dentro -->
+      <div class="map-shell" id="mapa"
+           data-lugar="Neo Café + Arte Bar, CC San Ignacio, Caracas">
+      </div>
+
+      <!-- Enlace de respaldo: el JS reescribe el href al cargar -->
+      <a class="map-link" id="mapa-link"
+         href="https://www.google.com/maps/search/?api=1&query=Neo+Caf%C3%A9+%2B+Arte+Bar%2C+CC+San+Ignacio%2C+Caracas"
+         target="_blank" rel="noopener">
+        Abrir en Google Maps
+      </a>
+    </section>
+
+    <!-- ============ SELECCIÓN DE LIENZO ============ -->
+    <section class="sec reveal" id="obra" aria-labelledby="obra-titulo">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title" id="obra-titulo">
+          <span class="chip chip--title">Selección de lienzo</span>
+        </h2>
+      </div>
+
+      <p class="sec-nota">
+        Cada invitado realizará una obra distinta; selecciona la de tu preferencia.
+      </p>
+
+      <fieldset class="picks">
+        <legend class="sr-only">Elige tu obra</legend>
+
+        <label class="pick">
+          <input type="radio" name="obra" value="Abstracto" form="rsvp">
+          <span class="glyph" aria-hidden="true">🎨</span>
+          <span class="pick-name">Abstracto</span>
+        </label>
+
+        <label class="pick">
+          <input type="radio" name="obra" value="Retrato" form="rsvp">
+          <span class="glyph" aria-hidden="true">🖼️</span>
+          <span class="pick-name">Retrato</span>
+        </label>
+
+        <label class="pick">
+          <input type="radio" name="obra" value="Paisaje" form="rsvp">
+          <span class="glyph" aria-hidden="true">🌄</span>
+          <span class="pick-name">Paisaje</span>
+        </label>
+      </fieldset>
+    </section>
+
+    <!-- divisor floral -->
+    <div class="flourish" aria-hidden="true">
+      <span class="fleuron">❦</span>
+    </div>
+
+    <!-- ============ CONFIRMACIÓN DE ASISTENCIA ============ -->
+    <section class="sec reveal" id="confirmar" aria-labelledby="confirmar-titulo">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title" id="confirmar-titulo">
+          <span class="chip chip--title">Confirmación de asistencia</span>
+        </h2>
+      </div>
+
+      <form id="rsvp" class="rsvp form-panel" data-whatsapp="584125307045" novalidate>
+
+        <div class="field">
+          <label for="nombre">Nombre y apellido</label>
+          <input
+            id="nombre"
+            name="nombre"
+            type="text"
+            placeholder="Ej. Sam Pérez"
+            autocomplete="name"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="acompanantes">Número de acompañantes</label>
+          <select id="acompanantes" name="acompanantes">
+            <option value="0">Sin acompañantes</option>
+            <option value="1">Una persona</option>
+            <option value="2">Dos personas</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="nota">Observaciones <span class="opcional">(opcional)</span></label>
+          <input
+            id="nota"
+            name="nota"
+            type="text"
+            placeholder="Alergias, hora de llegada…">
+        </div>
+
+        <button type="submit" class="submit" id="btn-confirmar">
+          Confirmar asistencia
+        </button>
+
+        <!-- JS escribe aquí los mensajes de error o de éxito -->
+        <p class="hint" id="aviso" role="status" aria-live="polite"></p>
+
+      </form>
+    </section>
+
+    <!-- ============ PIE ============ -->
+    <footer class="foot">
+      <p>Valeria · Decimoséptimo Aniversario · Caracas, 2026</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
